@@ -1,0 +1,114 @@
+/* WeTicket Events: neutral styles that follow the theme's fonts and colours. */
+
+.wtev-events {
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: repeat(var(--wtev-columns, 3), minmax(0, 1fr));
+	margin: 0 0 1.5rem;
+}
+
+.wtev-columns-1 { --wtev-columns: 1; }
+.wtev-columns-2 { --wtev-columns: 2; }
+.wtev-columns-3 { --wtev-columns: 3; }
+.wtev-columns-4 { --wtev-columns: 4; }
+
+@media (max-width: 900px) {
+	.wtev-events { --wtev-columns: 2; }
+	.wtev-columns-1 { --wtev-columns: 1; }
+}
+
+@media (max-width: 600px) {
+	.wtev-events { --wtev-columns: 1; }
+}
+
+.wtev-event {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-radius: 12px;
+	background: inherit;
+}
+
+.wtev-image-link {
+	display: block;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+}
+
+.wtev-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.wtev-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 1rem 1.25rem 1.25rem;
+}
+
+.wtev-body > * {
+	margin: 0;
+}
+
+.wtev-date {
+	font-size: 0.875em;
+	font-weight: 600;
+	opacity: 0.8;
+}
+
+.wtev-title {
+	font-size: 1.25em;
+	line-height: 1.3;
+}
+
+.wtev-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.wtev-title a:hover,
+.wtev-title a:focus {
+	text-decoration: underline;
+}
+
+.wtev-location {
+	font-size: 0.875em;
+	opacity: 0.8;
+}
+
+.wtev-excerpt {
+	flex: 1;
+}
+
+.wtev-button {
+	align-self: flex-start;
+	margin-top: 0.5rem;
+	padding: 0.6em 1.4em;
+	border-radius: 999px;
+	background: var(--wtev-button-background, #111);
+	color: var(--wtev-button-color, #fff);
+	text-decoration: none;
+}
+
+.wtev-button:hover,
+.wtev-button:focus {
+	opacity: 0.85;
+	color: var(--wtev-button-color, #fff);
+}
+
+.wtev-details {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1.5rem;
+	margin: 0 0 1.5rem;
+}
+
+.wtev-details > * {
+	margin: 0;
+}
